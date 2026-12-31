@@ -159,7 +159,23 @@ places.forEach((b,i)=>b.addEventListener('click',()=>{
  $('#hospital').textContent=name;$('#distance').textContent=dist;
 }));
 const zoom=$('#zoom');
-[$('#enlarge'),$('.preview')].forEach(el=>el.addEventListener('click',()=>zoom.showModal()));
+const cbitViews=[
+  ['cbit.png?v=2','CBIT Stack Overflow question board with search, topic filters and answer counts.'],
+  ['cbit-thread.png','Discussion with a React question, a clarifying comment and a formatted code solution.'],
+  ['cbit-mobile.png','Mobile view of the CBIT question board with a search box and filters.']
+];
+const cbitTabs=$$('.forum-tabs button');
+cbitTabs.forEach((button,i)=>button.addEventListener('click',()=>{
+  cbitTabs.forEach((other,j)=>other.setAttribute('aria-pressed',String(i===j)));
+  $('.preview').dataset.view=i;
+  zoom.classList.toggle('mobile-shot',i===2);
+  for(const img of $$('.preview img,#zoom img')){
+    img.src='assets/'+cbitViews[i][0];
+    img.alt=cbitViews[i][1];
+  }
+}));
+if(mobile.matches)cbitTabs[2].click();
+[$('#enlarge'),$('.preview')].forEach(el=>el.addEventListener('click',()=>{zoom.showModal();zoom.scrollTop=0}));
 zoom.addEventListener('click',ev=>{if(ev.target===zoom)zoom.close()});
 let timer;
 $('#copyMail').addEventListener('click',async()=>{

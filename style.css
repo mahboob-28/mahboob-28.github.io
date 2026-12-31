@@ -395,3 +395,39 @@ h1 em{letter-spacing:-.045em}
  .leaf,.back{transform:none}
  .back{position:relative;height:100%;gap:1rem}
 }
+
+/* Project repositories and the three CBIT views. */
+.links,.footlinks{flex-wrap:wrap}
+.links{gap:.3rem clamp(.75rem,1.5vw,1.55rem)}
+.links a{gap:.42rem}
+.code-links,.code-links a,.forum-tabs{display:flex;align-items:center}
+.code-links{flex-wrap:wrap;gap:.45rem 1.5rem;margin-top:1.1rem}
+.code-links .textlink{gap:.53rem;margin:0;min-height:2.1rem;font-weight:570;font-size:1rem}
+.code-links .ic{width:1.14rem;height:1.14rem}
+.forum{justify-content:center;gap:1.25rem;padding:clamp(1.25rem,2.4vw,2.5rem);background:#ebeae5}
+.forum-tabs{gap:clamp(.65rem,1.75vw,1.8rem);border-bottom:1px solid #cbc9c0}
+.forum-tabs button{padding:.6rem 0 .72rem;border-bottom:2px solid transparent;font-weight:560;color:#494b44}
+.forum-tabs button:hover,.forum-tabs button[aria-pressed=true]{color:var(--deep);border-color:currentColor}
+.forum .preview{height:auto;flex:1;position:relative;background:transparent;box-shadow:none;border-radius:0}
+.forum img{position:absolute;inset:0;object-fit:contain;object-position:center;max-height:100%;width:100%}
+.forum [data-view="2"] img{object-position:center top}
+#zoom.mobile-shot{max-width:min(26rem,94vw)}
+#zoom img{width:100%}
+@media(max-width:62rem){.links{column-gap:.8rem}.links a{font-size:.94rem}}
+@media(max-width:52rem){
+ .forum{padding:1.15rem;gap:1rem}
+ .forum .preview{flex:none;aspect-ratio:1366/850;width:100%}
+ .forum .preview[data-view="1"]{aspect-ratio:1366/1174}
+ .forum .preview[data-view="2"]{aspect-ratio:auto;height:min(25rem,56vh)}
+ .forum-tabs{justify-content:space-between;gap:.48rem;font-size:1rem}
+ .links{column-gap:1rem}
+}
+@media(max-width:24rem){.links{column-gap:.73rem}.links a{gap:.34rem;font-size:.9rem}.forum-tabs{font-size:.92rem}}
+
+@media(min-width:52.01rem){
+ .media.forum{top:0;bottom:0;max-height:min(48vw,46rem);margin-block:auto}
+ .forum .preview{flex:none;height:auto;aspect-ratio:1366/850;max-height:calc(100% - 7.8rem)}
+ .forum .preview[data-view="1"]{aspect-ratio:1366/1174}
+ .forum .preview[data-view="2"]{height:100%;aspect-ratio:auto}
+ .forum img{border-radius:.48rem}
+}
